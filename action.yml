@@ -1,7 +1,7 @@
 name: APIGit CLI
 description: 'Run the apigit CLI: lint or score an OpenAPI file, or publish API documents and mock servers on APIGit.'
 branding:
-  icon: check-circle
+  icon: git-branch
   color: blue
 inputs:
   run:
