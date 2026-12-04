@@ -1,0 +1,19 @@
+{
+  "name": "apigit",
+  "version": "0.9.0",
+  "description": "APIGit for coding agents: the apigit CLI Skill, and an MCP server with local OpenAPI file tools (lint, bundle, outline) plus read-only tools over your APIGit repositories, published documents and mock servers.",
+  "author": {
+    "name": "APIGit",
+    "url": "https://apigit.com"
+  },
+  "homepage": "https://apigit.com/doc/cli",
+  "repository": "https://github.com/apigitlabs/apigit-action",
+  "license": "MIT",
+  "keywords": [
+    "openapi",
+    "api-docs",
+    "mock",
+    "lint",
+    "mcp"
+  ]
+}

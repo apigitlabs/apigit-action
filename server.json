@@ -1,0 +1,62 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.apigit/platform",
+  "title": "APIGit",
+  "description": "Read your APIGit repositories, OpenAPI files at any ref, pull requests, published documents and mock servers; lint and bundle local OpenAPI files.",
+  "version": "0.9.0",
+  "websiteUrl": "https://apigit.com/doc/cli",
+  "repository": {
+    "url": "https://github.com/apigitlabs/apigit-action",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@apigit/cli",
+      "version": "0.9.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "APIGIT_TOKEN",
+          "description": "An APIGit personal access token of the kind \"CLI and automation\". Not needed after apigit auth login. A token belongs to one region.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.apigit.com/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "\"token <personal access token>\" with the read scope of repositories",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://app.eu.apigit.com/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "\"token <personal access token>\" with the read scope of repositories",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

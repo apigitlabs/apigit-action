@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "apigit": { "command": "npx", "args": ["-y", "@apigit/cli", "mcp"] }
+  }
+}

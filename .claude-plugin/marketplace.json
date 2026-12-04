@@ -1,0 +1,14 @@
+{
+  "name": "apigit-marketplace",
+  "owner": {
+    "name": "APIGit"
+  },
+  "description": "APIGit plugins",
+  "plugins": [
+    {
+      "name": "apigit",
+      "source": "./",
+      "description": "The apigit CLI Skill and MCP server: lint, bundle and outline local OpenAPI files, and read your APIGit repositories, published documents and mock servers."
+    }
+  ]
+}

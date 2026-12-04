@@ -1,0 +1,40 @@
+name: APIGit CLI
+description: Run the apigit CLI: lint or score an OpenAPI file, or publish API documents and mock servers on APIGit.
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  run:
+    description: 'The arguments after "apigit", for example: lint openapi.yaml --format github-actions'
+    required: true
+  version:
+    description: Version of @apigit/cli to run
+    required: false
+    default: latest
+  token:
+    description: An APIGit "CLI and automation" access token (only for doc, mock, plan and api commands)
+    required: false
+  host:
+    description: APIGit host, when it is not https://app.apigit.com
+    required: false
+  region:
+    description: APIGit region, us or eu, when it is not us
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Run apigit
+      shell: bash
+      env:
+        APIGIT_TOKEN: ${{ inputs.token }}
+        APIGIT_HOST: ${{ inputs.host }}
+        APIGIT_REGION: ${{ inputs.region }}
+        APIGIT_CLI_VERSION: ${{ inputs.version }}
+        APIGIT_CLI_ARGS: ${{ inputs.run }}
+      run: |
+        # empty inputs must not override the CLI's defaults
+        [ -n "$APIGIT_TOKEN" ] || unset APIGIT_TOKEN
+        [ -n "$APIGIT_HOST" ] || unset APIGIT_HOST
+        [ -n "$APIGIT_REGION" ] || unset APIGIT_REGION
+        # action/run.cjs splits the arguments like a command line (no shell evaluation) and keeps the CLI's exit code
+        node "$GITHUB_ACTION_PATH/action/run.cjs"
