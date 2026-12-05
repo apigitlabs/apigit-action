@@ -29,7 +29,7 @@ APIGit "CLI and automation" access token (APIGit, Settings, Access Tokens):
 | Input | What it is |
 |---|---|
 | `run` | Required. The arguments after `apigit`, for example `lint openapi.yaml --format github-actions` or `score openapi.yaml --min 80` |
-| `version` | The version of `@apigit/cli` to run (default `latest`; pin one, such as `0.9.0`, for repeatable builds) |
+| `version` | The version of `@apigit/cli` to run (default `latest`; pin one, such as `0.9.2`, for repeatable builds) |
 | `token` | An APIGit access token, only for the `doc`, `mock`, `plan` and `api` commands |
 | `region` | `us` (default) or `eu`, the APIGit region of your account |
 | `host` | An APIGit host that is not one of the two regions |
