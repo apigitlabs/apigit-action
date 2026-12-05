@@ -10,7 +10,7 @@ documentation is at [apigit.com/doc/cli](https://apigit.com/doc/cli).
 ## GitHub Action
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 - uses: apigitlabs/apigit-action@v1
   with:
     run: lint openapi.yaml --format github-actions
