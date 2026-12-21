@@ -82,7 +82,7 @@ apigit mock call petstore /v1/pets                           # sends the mock's 
 apigit mock logs petstore --size 20 --json
 apigit mock delete petstore --yes
 
-apigit mock serve openapi.yaml --port 4010                   # local, offline: a spec-based mock of the file
+apigit mock serve openapi.yaml --port 4010                   # local, offline: a spec-based mock of the file, under the path of its servers URL (--base / for the root)
 apigit mock serve apigit-mock --port 4010                    # local, offline: the code-based mock (main.js)
 apigit preview --no-open                                    # local: the whole site as the published page shows it, on http://127.0.0.1:4011;
                                                              # reloads on edits, runs until stopped (first run downloads the viewer)
